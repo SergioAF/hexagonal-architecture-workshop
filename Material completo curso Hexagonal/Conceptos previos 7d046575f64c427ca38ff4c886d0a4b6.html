@@ -1,0 +1,718 @@
+<html><head><meta http-equiv="Content-Type" content="text/html; charset=utf-8"/><title>Conceptos previos</title><style>
+/* cspell:disable-file */
+/* webkit printing magic: print all background colors */
+html {
+	-webkit-print-color-adjust: exact;
+}
+* {
+	box-sizing: border-box;
+	-webkit-print-color-adjust: exact;
+}
+
+html,
+body {
+	margin: 0;
+	padding: 0;
+}
+@media only screen {
+	body {
+		margin: 2em auto;
+		max-width: 900px;
+		color: rgb(55, 53, 47);
+	}
+}
+
+body {
+	line-height: 1.5;
+	white-space: pre-wrap;
+}
+
+a,
+a.visited {
+	color: inherit;
+	text-decoration: underline;
+}
+
+.pdf-relative-link-path {
+	font-size: 80%;
+	color: #444;
+}
+
+h1,
+h2,
+h3 {
+	letter-spacing: -0.01em;
+	line-height: 1.2;
+	font-weight: 600;
+	margin-bottom: 0;
+}
+
+.page-title {
+	font-size: 2.5rem;
+	font-weight: 700;
+	margin-top: 0;
+	margin-bottom: 0.75em;
+}
+
+h1 {
+	font-size: 1.875rem;
+	margin-top: 1.875rem;
+}
+
+h2 {
+	font-size: 1.5rem;
+	margin-top: 1.5rem;
+}
+
+h3 {
+	font-size: 1.25rem;
+	margin-top: 1.25rem;
+}
+
+.source {
+	border: 1px solid #ddd;
+	border-radius: 3px;
+	padding: 1.5em;
+	word-break: break-all;
+}
+
+.callout {
+	border-radius: 3px;
+	padding: 1rem;
+}
+
+figure {
+	margin: 1.25em 0;
+	page-break-inside: avoid;
+}
+
+figcaption {
+	opacity: 0.5;
+	font-size: 85%;
+	margin-top: 0.5em;
+}
+
+mark {
+	background-color: transparent;
+}
+
+.indented {
+	padding-left: 1.5em;
+}
+
+hr {
+	background: transparent;
+	display: block;
+	width: 100%;
+	height: 1px;
+	visibility: visible;
+	border: none;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+img {
+	max-width: 100%;
+}
+
+@media only print {
+	img {
+		max-height: 100vh;
+		object-fit: contain;
+	}
+}
+
+@page {
+	margin: 1in;
+}
+
+.collection-content {
+	font-size: 0.875rem;
+}
+
+.column-list {
+	display: flex;
+	justify-content: space-between;
+}
+
+.column {
+	padding: 0 1em;
+}
+
+.column:first-child {
+	padding-left: 0;
+}
+
+.column:last-child {
+	padding-right: 0;
+}
+
+.table_of_contents-item {
+	display: block;
+	font-size: 0.875rem;
+	line-height: 1.3;
+	padding: 0.125rem;
+}
+
+.table_of_contents-indent-1 {
+	margin-left: 1.5rem;
+}
+
+.table_of_contents-indent-2 {
+	margin-left: 3rem;
+}
+
+.table_of_contents-indent-3 {
+	margin-left: 4.5rem;
+}
+
+.table_of_contents-link {
+	text-decoration: none;
+	opacity: 0.7;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.18);
+}
+
+table,
+th,
+td {
+	border: 1px solid rgba(55, 53, 47, 0.09);
+	border-collapse: collapse;
+}
+
+table {
+	border-left: none;
+	border-right: none;
+}
+
+th,
+td {
+	font-weight: normal;
+	padding: 0.25em 0.5em;
+	line-height: 1.5;
+	min-height: 1.5em;
+	text-align: left;
+}
+
+th {
+	color: rgba(55, 53, 47, 0.6);
+}
+
+ol,
+ul {
+	margin: 0;
+	margin-block-start: 0.6em;
+	margin-block-end: 0.6em;
+}
+
+li > ol:first-child,
+li > ul:first-child {
+	margin-block-start: 0.6em;
+}
+
+ul > li {
+	list-style: disc;
+}
+
+ul.to-do-list {
+	text-indent: -1.7em;
+}
+
+ul.to-do-list > li {
+	list-style: none;
+}
+
+.to-do-children-checked {
+	text-decoration: line-through;
+	opacity: 0.375;
+}
+
+ul.toggle > li {
+	list-style: none;
+}
+
+ul {
+	padding-inline-start: 1.7em;
+}
+
+ul > li {
+	padding-left: 0.1em;
+}
+
+ol {
+	padding-inline-start: 1.6em;
+}
+
+ol > li {
+	padding-left: 0.2em;
+}
+
+.mono ol {
+	padding-inline-start: 2em;
+}
+
+.mono ol > li {
+	text-indent: -0.4em;
+}
+
+.toggle {
+	padding-inline-start: 0em;
+	list-style-type: none;
+}
+
+/* Indent toggle children */
+.toggle > li > details {
+	padding-left: 1.7em;
+}
+
+.toggle > li > details > summary {
+	margin-left: -1.1em;
+}
+
+.selected-value {
+	display: inline-block;
+	padding: 0 0.5em;
+	background: rgba(206, 205, 202, 0.5);
+	border-radius: 3px;
+	margin-right: 0.5em;
+	margin-top: 0.3em;
+	margin-bottom: 0.3em;
+	white-space: nowrap;
+}
+
+.collection-title {
+	display: inline-block;
+	margin-right: 1em;
+}
+
+.simple-table {
+	margin-top: 1em;
+	font-size: 0.875rem;
+	empty-cells: show;
+}
+.simple-table td {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table th {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table-header-color {
+	background: rgb(247, 246, 243);
+	color: black;
+}
+.simple-table-header {
+	font-weight: 500;
+}
+
+time {
+	opacity: 0.5;
+}
+
+.icon {
+	display: inline-block;
+	max-width: 1.2em;
+	max-height: 1.2em;
+	text-decoration: none;
+	vertical-align: text-bottom;
+	margin-right: 0.5em;
+}
+
+img.icon {
+	border-radius: 3px;
+}
+
+.user-icon {
+	width: 1.5em;
+	height: 1.5em;
+	border-radius: 100%;
+	margin-right: 0.5rem;
+}
+
+.user-icon-inner {
+	font-size: 0.8em;
+}
+
+.text-icon {
+	border: 1px solid #000;
+	text-align: center;
+}
+
+.page-cover-image {
+	display: block;
+	object-fit: cover;
+	width: 100%;
+	max-height: 30vh;
+}
+
+.page-header-icon {
+	font-size: 3rem;
+	margin-bottom: 1rem;
+}
+
+.page-header-icon-with-cover {
+	margin-top: -0.72em;
+	margin-left: 0.07em;
+}
+
+.page-header-icon img {
+	border-radius: 3px;
+}
+
+.link-to-page {
+	margin: 1em 0;
+	padding: 0;
+	border: none;
+	font-weight: 500;
+}
+
+p > .user {
+	opacity: 0.5;
+}
+
+td > .user,
+td > time {
+	white-space: nowrap;
+}
+
+input[type="checkbox"] {
+	transform: scale(1.5);
+	margin-right: 0.6em;
+	vertical-align: middle;
+}
+
+p {
+	margin-top: 0.5em;
+	margin-bottom: 0.5em;
+}
+
+.image {
+	border: none;
+	margin: 1.5em 0;
+	padding: 0;
+	border-radius: 0;
+	text-align: center;
+}
+
+.code,
+code {
+	background: rgba(135, 131, 120, 0.15);
+	border-radius: 3px;
+	padding: 0.2em 0.4em;
+	border-radius: 3px;
+	font-size: 85%;
+	tab-size: 2;
+}
+
+code {
+	color: #eb5757;
+}
+
+.code {
+	padding: 1.5em 1em;
+}
+
+.code-wrap {
+	white-space: pre-wrap;
+	word-break: break-all;
+}
+
+.code > code {
+	background: none;
+	padding: 0;
+	font-size: 100%;
+	color: inherit;
+}
+
+blockquote {
+	font-size: 1.25em;
+	margin: 1em 0;
+	padding-left: 1em;
+	border-left: 3px solid rgb(55, 53, 47);
+}
+
+.bookmark {
+	text-decoration: none;
+	max-height: 8em;
+	padding: 0;
+	display: flex;
+	width: 100%;
+	align-items: stretch;
+}
+
+.bookmark-title {
+	font-size: 0.85em;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	height: 1.75em;
+	white-space: nowrap;
+}
+
+.bookmark-text {
+	display: flex;
+	flex-direction: column;
+}
+
+.bookmark-info {
+	flex: 4 1 180px;
+	padding: 12px 14px 14px;
+	display: flex;
+	flex-direction: column;
+	justify-content: space-between;
+}
+
+.bookmark-image {
+	width: 33%;
+	flex: 1 1 180px;
+	display: block;
+	position: relative;
+	object-fit: cover;
+	border-radius: 1px;
+}
+
+.bookmark-description {
+	color: rgba(55, 53, 47, 0.6);
+	font-size: 0.75em;
+	overflow: hidden;
+	max-height: 4.5em;
+	word-break: break-word;
+}
+
+.bookmark-href {
+	font-size: 0.75em;
+	margin-top: 0.25em;
+}
+
+.sans { font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, "Apple Color Emoji", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol"; }
+.code { font-family: "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace; }
+.serif { font-family: Lyon-Text, Georgia, ui-serif, serif; }
+.mono { font-family: iawriter-mono, Nitti, Menlo, Courier, monospace; }
+.pdf .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, "Apple Color Emoji", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK JP'; }
+.pdf:lang(zh-CN) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, "Apple Color Emoji", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK SC'; }
+.pdf:lang(zh-TW) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, "Apple Color Emoji", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK TC'; }
+.pdf:lang(ko-KR) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, "Apple Color Emoji", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK KR'; }
+.pdf .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.pdf .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK JP'; }
+.pdf:lang(zh-CN) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK SC'; }
+.pdf:lang(zh-TW) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK TC'; }
+.pdf:lang(ko-KR) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK KR'; }
+.pdf .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.highlight-default {
+	color: rgba(55, 53, 47, 1);
+}
+.highlight-gray {
+	color: rgba(120, 119, 116, 1);
+	fill: rgba(120, 119, 116, 1);
+}
+.highlight-brown {
+	color: rgba(159, 107, 83, 1);
+	fill: rgba(159, 107, 83, 1);
+}
+.highlight-orange {
+	color: rgba(217, 115, 13, 1);
+	fill: rgba(217, 115, 13, 1);
+}
+.highlight-yellow {
+	color: rgba(203, 145, 47, 1);
+	fill: rgba(203, 145, 47, 1);
+}
+.highlight-teal {
+	color: rgba(68, 131, 97, 1);
+	fill: rgba(68, 131, 97, 1);
+}
+.highlight-blue {
+	color: rgba(51, 126, 169, 1);
+	fill: rgba(51, 126, 169, 1);
+}
+.highlight-purple {
+	color: rgba(144, 101, 176, 1);
+	fill: rgba(144, 101, 176, 1);
+}
+.highlight-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.highlight-red {
+	color: rgba(212, 76, 71, 1);
+	fill: rgba(212, 76, 71, 1);
+}
+.highlight-gray_background {
+	background: rgba(241, 241, 239, 1);
+}
+.highlight-brown_background {
+	background: rgba(244, 238, 238, 1);
+}
+.highlight-orange_background {
+	background: rgba(251, 236, 221, 1);
+}
+.highlight-yellow_background {
+	background: rgba(251, 243, 219, 1);
+}
+.highlight-teal_background {
+	background: rgba(237, 243, 236, 1);
+}
+.highlight-blue_background {
+	background: rgba(231, 243, 248, 1);
+}
+.highlight-purple_background {
+	background: rgba(244, 240, 247, 0.8);
+}
+.highlight-pink_background {
+	background: rgba(249, 238, 243, 0.8);
+}
+.highlight-red_background {
+	background: rgba(253, 235, 236, 1);
+}
+.block-color-default {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray {
+	color: rgba(120, 119, 116, 1);
+	fill: rgba(120, 119, 116, 1);
+}
+.block-color-brown {
+	color: rgba(159, 107, 83, 1);
+	fill: rgba(159, 107, 83, 1);
+}
+.block-color-orange {
+	color: rgba(217, 115, 13, 1);
+	fill: rgba(217, 115, 13, 1);
+}
+.block-color-yellow {
+	color: rgba(203, 145, 47, 1);
+	fill: rgba(203, 145, 47, 1);
+}
+.block-color-teal {
+	color: rgba(68, 131, 97, 1);
+	fill: rgba(68, 131, 97, 1);
+}
+.block-color-blue {
+	color: rgba(51, 126, 169, 1);
+	fill: rgba(51, 126, 169, 1);
+}
+.block-color-purple {
+	color: rgba(144, 101, 176, 1);
+	fill: rgba(144, 101, 176, 1);
+}
+.block-color-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.block-color-red {
+	color: rgba(212, 76, 71, 1);
+	fill: rgba(212, 76, 71, 1);
+}
+.block-color-gray_background {
+	background: rgba(241, 241, 239, 1);
+}
+.block-color-brown_background {
+	background: rgba(244, 238, 238, 1);
+}
+.block-color-orange_background {
+	background: rgba(251, 236, 221, 1);
+}
+.block-color-yellow_background {
+	background: rgba(251, 243, 219, 1);
+}
+.block-color-teal_background {
+	background: rgba(237, 243, 236, 1);
+}
+.block-color-blue_background {
+	background: rgba(231, 243, 248, 1);
+}
+.block-color-purple_background {
+	background: rgba(244, 240, 247, 0.8);
+}
+.block-color-pink_background {
+	background: rgba(249, 238, 243, 0.8);
+}
+.block-color-red_background {
+	background: rgba(253, 235, 236, 1);
+}
+.select-value-color-pink { background-color: rgba(245, 224, 233, 1); }
+.select-value-color-purple { background-color: rgba(232, 222, 238, 1); }
+.select-value-color-green { background-color: rgba(219, 237, 219, 1); }
+.select-value-color-gray { background-color: rgba(227, 226, 224, 1); }
+.select-value-color-opaquegray { background-color: rgba(255, 255, 255, 0.0375); }
+.select-value-color-orange { background-color: rgba(250, 222, 201, 1); }
+.select-value-color-brown { background-color: rgba(238, 224, 218, 1); }
+.select-value-color-red { background-color: rgba(255, 226, 221, 1); }
+.select-value-color-yellow { background-color: rgba(253, 236, 200, 1); }
+.select-value-color-blue { background-color: rgba(211, 229, 239, 1); }
+
+.checkbox {
+	display: inline-flex;
+	vertical-align: text-bottom;
+	width: 16;
+	height: 16;
+	background-size: 16px;
+	margin-left: 2px;
+	margin-right: 5px;
+}
+
+.checkbox-on {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20width%3D%2216%22%20height%3D%2216%22%20fill%3D%22%2358A9D7%22%2F%3E%0A%3Cpath%20d%3D%22M6.71429%2012.2852L14%204.9995L12.7143%203.71436L6.71429%209.71378L3.28571%206.2831L2%207.57092L6.71429%2012.2852Z%22%20fill%3D%22white%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+
+.checkbox-off {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20x%3D%220.75%22%20y%3D%220.75%22%20width%3D%2214.5%22%20height%3D%2214.5%22%20fill%3D%22white%22%20stroke%3D%22%2336352F%22%20stroke-width%3D%221.5%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+	
+</style></head><body><article id="7d046575-f64c-427c-a38f-f4c886d0a4b6" class="page sans"><header><div class="page-header-icon undefined"><span class="icon">✅</span></div><h1 class="page-title">Conceptos previos</h1></header><div class="page-body"><nav id="17ea66cd-6d46-47f1-9dae-7b8d8fda531a" class="block-color-gray table_of_contents"><div class="table_of_contents-item table_of_contents-indent-0"><a class="table_of_contents-link" href="#9f4526e9-ffaa-4f3f-88e8-15b330395d2d">Dominio</a></div><div class="table_of_contents-item table_of_contents-indent-0"><a class="table_of_contents-link" href="#2681a048-551c-4d4a-beee-0cbc0acd1d81">Caso de uso</a></div><div class="table_of_contents-item table_of_contents-indent-0"><a class="table_of_contents-link" href="#968119c6-2110-4855-be95-b1b44fea669c">Principios de DOO</a></div><div class="table_of_contents-item table_of_contents-indent-0"><a class="table_of_contents-link" href="#eb0e16b2-46ee-49f2-9839-9c7839888500">Arquitectura</a></div><div class="table_of_contents-item table_of_contents-indent-1"><a class="table_of_contents-link" href="#f90c28b5-5e42-4397-9ab9-03feea2fc08e">Responsabilidad y separación de responsabilidades</a></div><div class="table_of_contents-item table_of_contents-indent-1"><a class="table_of_contents-link" href="#30ce96ef-0fb6-4947-ab3c-f9bf170636c1">Arquitecturas de capas</a></div><div class="table_of_contents-item table_of_contents-indent-1"><a class="table_of_contents-link" href="#ed807b08-b527-4dfa-9f73-4a3c7de611e3">Arquitecturas MVC / MV* </a></div><div class="table_of_contents-item table_of_contents-indent-1"><a class="table_of_contents-link" href="#fa960c7f-5ac1-4419-9cad-6dfb2de41dc4">ECB (Entity-Control-Boundary)</a></div><div class="table_of_contents-item table_of_contents-indent-1"><a class="table_of_contents-link" href="#52983e61-2b13-4042-8fcf-329e6de1422c">Arquitecturas de 4 capas</a></div></nav><p id="817d249c-5b4c-47ea-8e53-a6345ceef7b2" class="">
+</p><p id="fa66998e-190f-456b-8eb1-190f1ab41a15" class="">
+</p><blockquote id="68925436-d455-49e3-8c84-81e560e33d67" class=""><em>El pensamiento es una representación de la realidad. La realidad es aquello que se puede describir con el lenguaje, por eso los límites de mi lenguaje son los límites de mi mundo.
+
+Ludwig Josef Johann Wittgenstein</em></blockquote><h1 id="9f4526e9-ffaa-4f3f-88e8-15b330395d2d" class="">Dominio</h1><figure class="block-color-gray_background callout" style="white-space:pre-wrap;display:flex" id="b086f6db-69b6-41e9-8c43-359182db0dd5"><div style="font-size:1.5em"><span class="icon">💡</span></div><div style="width:100%">Área de experiencia o aplicación que necesita conocerse para resolver un problema.</div></figure><h1 id="2681a048-551c-4d4a-beee-0cbc0acd1d81" class="">Caso de uso</h1><blockquote id="ba84d65d-d68a-48cc-85c3-06fb28f92b20" class=""><em>A use case is a description of the possible sequences of interactions between the system under discussion and its external actors, related to a particular goal.
+
+Alistair Cockburn. Writing effective use cases</em></blockquote><h1 id="968119c6-2110-4855-be95-b1b44fea669c" class="">Principios de DOO</h1><figure class="block-color-gray_background callout" style="white-space:pre-wrap;display:flex" id="eeb57df3-0a92-4695-aeff-e97436ed4d2c"><div style="font-size:1.5em"><span class="icon">💡</span></div><div style="width:100%"><strong>Modularisation</strong> is the process of separating the functionality of a program into independent, interchangeable modules, such that each contains everything necessary to execute only one aspect of the desired functionality.</div></figure><figure class="block-color-gray_background callout" style="white-space:pre-wrap;display:flex" id="ef18bdca-e78e-4b39-be19-36575b23fe73"><div style="font-size:1.5em"><span class="icon">💡</span></div><div style="width:100%"><strong>Cohesion</strong> is the degree to which the elements inside a module belong together</div></figure><figure class="block-color-gray_background callout" style="white-space:pre-wrap;display:flex" id="9bde696f-b52c-489b-a176-6d04ecfbe917"><div style="font-size:1.5em"><span class="icon">💡</span></div><div style="width:100%"><strong>Coupling</strong> is the degree of interdependence between software modules</div></figure><figure class="block-color-gray_background callout" style="white-space:pre-wrap;display:flex" id="c66e09bb-35ce-4add-99ec-491e98564fa0"><div style="font-size:1.5em"><span class="icon">💡</span></div><div style="width:100%"><strong>Encapsulation</strong> refers to the bundling of data with the methods that operate on that data, or the restricting of direct access to some of an object&#x27;s components. Encapsulation is used to <strong>hide the values or state of a structured data object inside a class</strong>, preventing direct access to them by clients in a way that could expose hidden implementation details or violate state invariance maintained by the methods.</div></figure><h1 id="eb0e16b2-46ee-49f2-9839-9c7839888500" class="">Arquitectura</h1><p id="618550b3-6ffe-4618-82bd-ef5fa9616706" class="">
+</p><blockquote id="1571639d-c0af-4999-b6e7-75aeeab2bb46" class=""><em>All architecture is design, but not all design is architecture.
+
+Architecture represents the set of significant design decisions that shape the form and function of a system, where significant is measured by cost of change
+
+Grady Booch</em></blockquote><blockquote id="fbc347ee-4e50-46a7-a06f-b32936386073" class=""><em>Architecture as an artifact offers a way to visualise, reason about, and document significant design decisions.
+Architecture as a process serves to incentivise simplicity, attack risk, provide accountability, and contribute to institutional memory.
+
+Grady Booch</em></blockquote><blockquote id="5c5c43fb-dea2-48d1-bd0c-8f902adab7f4" class=""><em>Una arquitectura es el conjunto de </em><em><strong>decisiones significativas </strong></em><em>sobre la </em><em><strong>organización </strong></em><em>del un sistema software, la selección de los </em><em><strong>elementos estructurales </strong></em><em>y sus </em><em><strong>interfaces </strong></em><em>por los que el sistema está compuesto junto con su </em><em><strong>comportamiento </strong></em><em>como se especifica en sus </em><em><strong>colaboraciones </strong></em><em>entre estos elementos, la composición de estos elementos estructurales y de comportamiento en </em><em><strong>subsistemas progresivamente más grandes </strong></em><em>y el </em><em><strong>estilo </strong></em><em>de arquitectura que guían la organización – estos elementos, sus interfaces, sus colaboraciones y su composición 
+
+Booch, Rumbaugh, and Jacobson. Rational Unified Process</em></blockquote><p id="c9e8a632-8814-4a12-8363-424afd3bd9f0" class="">
+</p><blockquote id="117aaf2c-eea4-44e6-8b46-7c789c11284f" class=""><em>I define architecture as a word we use when we want to talk about design but want to puff it up to make it sound important. 
+Martin Fowler. Who Needs an Architect? IEEE</em></blockquote><blockquote id="ff141748-b2ee-45ff-b091-6c5f5ff8f86d" class=""><em>In most successful software projects, the expert developers working on that project have a shared understanding of the system design. This shared understanding is called ‘architecture.’
+
+Martin Fowler. Who Needs an Architect? IEEE</em></blockquote><p id="0e445d4e-7a44-4df3-91a9-0ac5d8817099" class="">
+</p><h2 id="f90c28b5-5e42-4397-9ab9-03feea2fc08e" class="">Responsabilidad y separación de responsabilidades</h2><blockquote id="e6733ba7-063b-43fa-b50d-b3d9366b3956" class=""><em>An obligation to perform a task or know information 
+
+Wirfs-Brock et al. 2003</em></blockquote><p id="67afa261-e003-4e40-9ce8-1abe30de2f1a" class="">
+</p><blockquote id="e37cde0d-7e35-4709-8df4-02fdbaac9fef" class=""><em>Focusing one&#x27;s attention upon some aspect: it does not mean ignoring the other aspects, it is just doing justice to the fact that from this aspect&#x27;s point of view, the other is irrelevant. It is being one- and multiple-track minded simultaneously.
+
+Edsger W. Dijkstra in his 1974 paper &quot;On the role of scientific thought&quot;</em></blockquote><p id="2a9aae4a-4c83-432e-92bb-6cac68355db3" class="">
+</p><h2 id="30ce96ef-0fb6-4947-ab3c-f9bf170636c1" class="">Arquitecturas de capas</h2><p id="18635238-d0bc-4cde-811f-358558c074c8" class="">Patrón de  separación de las responsabilidades de un subconjunto (o capa) de elementos de software (paquetes, clases, funciones, etc) que da reglas para limitar su responsabilidad.  </p><p id="37846cba-d584-43be-8518-46f9d34e9c22" class="">Determina además su organización y la dependencia entre ellas dentro de un proyecto de software.</p><h2 id="ed807b08-b527-4dfa-9f73-4a3c7de611e3" class="">Arquitecturas MVC / MV* </h2><p id="69a82f87-33e2-484a-86dd-a4cba11980fa" class="">Subconjunto de las arquitecturas de capas aplicadas en interfaces graficas que identifica tres capas principales:</p><ul id="efab70bc-220c-4a27-8190-5e08c7069f0b" class="toggle"><li><details open=""><summary>Modelos</summary><p id="f5c1e92c-bb42-4e95-a50c-afc1a1bd8723" class="">Responsable de los datos y las reglas de negocio</p></details></li></ul><ul id="a0ff724b-8906-4b7d-8f22-9b563599ae22" class="toggle"><li><details open=""><summary>Vistas</summary><p id="3f7cb2be-662e-4c82-b27d-b828835aff6e" class="">Responsable de la interacción con actores externos al sistema. Típicamente usuarios de la aplicación, aunque se pueden considerar vistas aquellas capas que envuelven tecnologías, por ejemplo, de persistencia.</p></details></li></ul><ul id="da14b024-8c00-4554-a870-b578bfe1a762" class="toggle"><li><details open=""><summary>Controladores</summary><p id="9245b6f9-00d4-49ab-8e54-6fe4530234d4" class="">Enrutan los comandos o consultas de las vistas hacia los modelos</p></details></li></ul><p id="ef8636df-9667-44f2-9447-3263b7845b13" class="">
+</p><p id="5f49fc88-e1b2-4982-a314-29d2f03c5a1a" class="">Existen variaciones de estilo en la implementación de la arquitectura por capas MVC con el objetivo de solucionar problemas recurrentes en ciertos ámbitos o problemas.  </p><ul id="a94f237b-e035-48e6-b44b-9197bb8336ab" class="toggle"><li><details open=""><summary>MVC (Modelo-Vista-Controlador)</summary><p id="457266d0-a547-44ab-b3ab-f6f7f2d1ef8b" class="">Created for Smaltalk to separate internal representations of information from the ways information is presented to and accepted from the user.</p><p id="07d18a8a-fe5b-4148-9a1d-130b723953d1" class="">View-Controller pair for each element in the screen.</p><pre id="a50eb972-a8d6-4260-a521-8bd4f3505bb4" class="code"><code>classDiagram 
+actor User
+
+User --&gt; Controller : uses
+User --&gt; View : sees
+
+Controller --&gt; Model : manipulates
+Model --&gt; View : updates</code></pre><p id="7bf40257-3e1d-457e-844e-0312abd15150" class="">
+</p></details></li></ul><ul id="e0d0f15d-14ad-44ae-87a2-3db92e8b8404" class="toggle"><li><details open=""><summary>MVP (Modelo-Vista-Presentador)</summary><p id="1e838a15-e143-4fd3-88d6-7a754a5fb22e" class="">Represent the state and behavior of the presentation independently of the GUI controls used in the interface</p><p id="fb195d17-c52e-46eb-bff7-159d9484bea6" class="">Vista y presentador asumen la presentación ya que los widgets de interfaz gráfica han evolucionado hasta incluir sus propios controladores que se limitan a delegar el control al presentador.</p><p id="cfbc598b-2475-4397-b156-19927386ba24" class="">
+</p><pre id="91dc5b4c-c389-4ca7-99fc-4e5dd3ca2941" class="code"><code>classDiagram
+User --&gt; View : interacts
+View --&gt; Presenter 
+Presenter --&gt; Model</code></pre></details></li></ul><ul id="a7f15332-bb05-4108-98fe-15ec04df4601" class="toggle"><li><details open=""><summary>MVVM (Modelo-Vista-VistaModelo)</summary><p id="59f470c1-2f74-41fc-b9e4-d92b059eec73" class="">MVP con código reducido para la sincronización entre vista y presentador mediante una librería de <em>data binding.</em></p><pre id="5df879f1-d563-4dc7-87e5-174b4f8db331" class="code"><code>classDiagram
+User --&gt; View : interacts
+View &lt;--&gt; ViewModel : data binding
+ViewModel --&gt; Model</code></pre></details></li></ul><ul id="98af165f-6a46-4f43-b052-6ac54c763bed" class="toggle"><li><details open=""><summary>MVP-VP (Modelo-Vista-Presentador con VistaPasiva)</summary><p id="b5e9b252-1606-4ed1-bf99-86ccdca41b05" class="">MVP con mayor cobertura de test al sólo necesitar un mock para substituir a la vista en las pruebas unitarias del presentador manteniendo la vista y el modelo desacoplados.<div class="indented"><pre id="b61558dc-3f2f-43b6-a879-370988b24f26" class="code"><code>classDiagram
+View ..&gt; Presenter : event
+Presenter --&gt; View 
+Presenter --&gt; Model</code></pre></div></p><p id="802cbf68-02aa-4e03-b37b-50a0fc47d808" class="">
+</p><p id="6c0d39bb-4176-469d-9c08-ffea6d999e7c" class="">
+</p></details></li></ul><h2 id="fa960c7f-5ac1-4419-9cad-6dfb2de41dc4" class="">ECB (Entity-Control-Boundary)</h2><p id="5095eb1e-305b-41d6-a29d-ae97ee1a1631" class="">Ivar Jacobson 1992 inspired by MV* GUI architectures applies same ideas for Use Case driven architectures.</p><p id="842a82bb-70e6-4f9c-bbb5-2d899d8563d8" class="">The ECB pattern organises the responsibilities of classes according to their role in the use-case realization:</p><ul id="c15cf8af-9820-40a4-903b-5154b1015881" class="bulleted-list"><li style="list-style-type:disc">an entity represents long-lived information relevant for the stakeholders (i.e. mostly derived from domain objects, usually persistent);</li></ul><ul id="9b04a9d3-b4ec-4dd7-9d20-40da742cbbae" class="bulleted-list"><li style="list-style-type:disc">a boundary encapsulates interaction with external actors (users or external systems);</li></ul><ul id="c2e4062f-6afc-4ba0-84ea-8edcf166992d" class="bulleted-list"><li style="list-style-type:disc">a control ensures the processing required for the execution of a use-case and its business logic, and coordinates, sequences controls other objects involved in the use-case.</li></ul><p id="656511d4-7df1-4b9d-a51b-daf9e38315dc" class="">ECB classes are first identified when <a href="https://en.wikipedia.org/wiki/Use_case">use-cases</a> are analyzed:</p><ul id="2b01c677-fd54-4acd-8dea-b68b30ab0132" class="bulleted-list"><li style="list-style-type:disc">every use case is represented as a control class;</li></ul><ul id="cde5b2b2-9534-4591-b3cd-f9f5c060f878" class="bulleted-list"><li style="list-style-type:disc">every different relation between a use-case and an actor is represented as a boundary class;</li></ul><ul id="9fa1c765-eaaa-465e-a8b8-e0cc05f240d6" class="bulleted-list"><li style="list-style-type:disc">entities are derived from the use-case narrative.</li></ul><h2 id="52983e61-2b13-4042-8fcf-329e6de1422c" class="">Arquitecturas de 4 capas</h2><p id="4e840462-f3d2-40b9-ac43-b8560c416411" class="">ECB con la capa de persistencia explícita y desacoplada del resto de capas.</p><p id="2b5d0acb-3324-4a80-8781-84110e34e9f5" class="">
+</p></div></article></body></html>

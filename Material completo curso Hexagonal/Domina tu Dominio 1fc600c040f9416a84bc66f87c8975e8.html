@@ -1,0 +1,732 @@
+<html><head><meta http-equiv="Content-Type" content="text/html; charset=utf-8"/><title>Domina tu Dominio</title><style>
+/* cspell:disable-file */
+/* webkit printing magic: print all background colors */
+html {
+	-webkit-print-color-adjust: exact;
+}
+* {
+	box-sizing: border-box;
+	-webkit-print-color-adjust: exact;
+}
+
+html,
+body {
+	margin: 0;
+	padding: 0;
+}
+@media only screen {
+	body {
+		margin: 2em auto;
+		max-width: 900px;
+		color: rgb(55, 53, 47);
+	}
+}
+
+body {
+	line-height: 1.5;
+	white-space: pre-wrap;
+}
+
+a,
+a.visited {
+	color: inherit;
+	text-decoration: underline;
+}
+
+.pdf-relative-link-path {
+	font-size: 80%;
+	color: #444;
+}
+
+h1,
+h2,
+h3 {
+	letter-spacing: -0.01em;
+	line-height: 1.2;
+	font-weight: 600;
+	margin-bottom: 0;
+}
+
+.page-title {
+	font-size: 2.5rem;
+	font-weight: 700;
+	margin-top: 0;
+	margin-bottom: 0.75em;
+}
+
+h1 {
+	font-size: 1.875rem;
+	margin-top: 1.875rem;
+}
+
+h2 {
+	font-size: 1.5rem;
+	margin-top: 1.5rem;
+}
+
+h3 {
+	font-size: 1.25rem;
+	margin-top: 1.25rem;
+}
+
+.source {
+	border: 1px solid #ddd;
+	border-radius: 3px;
+	padding: 1.5em;
+	word-break: break-all;
+}
+
+.callout {
+	border-radius: 3px;
+	padding: 1rem;
+}
+
+figure {
+	margin: 1.25em 0;
+	page-break-inside: avoid;
+}
+
+figcaption {
+	opacity: 0.5;
+	font-size: 85%;
+	margin-top: 0.5em;
+}
+
+mark {
+	background-color: transparent;
+}
+
+.indented {
+	padding-left: 1.5em;
+}
+
+hr {
+	background: transparent;
+	display: block;
+	width: 100%;
+	height: 1px;
+	visibility: visible;
+	border: none;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+img {
+	max-width: 100%;
+}
+
+@media only print {
+	img {
+		max-height: 100vh;
+		object-fit: contain;
+	}
+}
+
+@page {
+	margin: 1in;
+}
+
+.collection-content {
+	font-size: 0.875rem;
+}
+
+.column-list {
+	display: flex;
+	justify-content: space-between;
+}
+
+.column {
+	padding: 0 1em;
+}
+
+.column:first-child {
+	padding-left: 0;
+}
+
+.column:last-child {
+	padding-right: 0;
+}
+
+.table_of_contents-item {
+	display: block;
+	font-size: 0.875rem;
+	line-height: 1.3;
+	padding: 0.125rem;
+}
+
+.table_of_contents-indent-1 {
+	margin-left: 1.5rem;
+}
+
+.table_of_contents-indent-2 {
+	margin-left: 3rem;
+}
+
+.table_of_contents-indent-3 {
+	margin-left: 4.5rem;
+}
+
+.table_of_contents-link {
+	text-decoration: none;
+	opacity: 0.7;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.18);
+}
+
+table,
+th,
+td {
+	border: 1px solid rgba(55, 53, 47, 0.09);
+	border-collapse: collapse;
+}
+
+table {
+	border-left: none;
+	border-right: none;
+}
+
+th,
+td {
+	font-weight: normal;
+	padding: 0.25em 0.5em;
+	line-height: 1.5;
+	min-height: 1.5em;
+	text-align: left;
+}
+
+th {
+	color: rgba(55, 53, 47, 0.6);
+}
+
+ol,
+ul {
+	margin: 0;
+	margin-block-start: 0.6em;
+	margin-block-end: 0.6em;
+}
+
+li > ol:first-child,
+li > ul:first-child {
+	margin-block-start: 0.6em;
+}
+
+ul > li {
+	list-style: disc;
+}
+
+ul.to-do-list {
+	text-indent: -1.7em;
+}
+
+ul.to-do-list > li {
+	list-style: none;
+}
+
+.to-do-children-checked {
+	text-decoration: line-through;
+	opacity: 0.375;
+}
+
+ul.toggle > li {
+	list-style: none;
+}
+
+ul {
+	padding-inline-start: 1.7em;
+}
+
+ul > li {
+	padding-left: 0.1em;
+}
+
+ol {
+	padding-inline-start: 1.6em;
+}
+
+ol > li {
+	padding-left: 0.2em;
+}
+
+.mono ol {
+	padding-inline-start: 2em;
+}
+
+.mono ol > li {
+	text-indent: -0.4em;
+}
+
+.toggle {
+	padding-inline-start: 0em;
+	list-style-type: none;
+}
+
+/* Indent toggle children */
+.toggle > li > details {
+	padding-left: 1.7em;
+}
+
+.toggle > li > details > summary {
+	margin-left: -1.1em;
+}
+
+.selected-value {
+	display: inline-block;
+	padding: 0 0.5em;
+	background: rgba(206, 205, 202, 0.5);
+	border-radius: 3px;
+	margin-right: 0.5em;
+	margin-top: 0.3em;
+	margin-bottom: 0.3em;
+	white-space: nowrap;
+}
+
+.collection-title {
+	display: inline-block;
+	margin-right: 1em;
+}
+
+.simple-table {
+	margin-top: 1em;
+	font-size: 0.875rem;
+	empty-cells: show;
+}
+.simple-table td {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table th {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table-header-color {
+	background: rgb(247, 246, 243);
+	color: black;
+}
+.simple-table-header {
+	font-weight: 500;
+}
+
+time {
+	opacity: 0.5;
+}
+
+.icon {
+	display: inline-block;
+	max-width: 1.2em;
+	max-height: 1.2em;
+	text-decoration: none;
+	vertical-align: text-bottom;
+	margin-right: 0.5em;
+}
+
+img.icon {
+	border-radius: 3px;
+}
+
+.user-icon {
+	width: 1.5em;
+	height: 1.5em;
+	border-radius: 100%;
+	margin-right: 0.5rem;
+}
+
+.user-icon-inner {
+	font-size: 0.8em;
+}
+
+.text-icon {
+	border: 1px solid #000;
+	text-align: center;
+}
+
+.page-cover-image {
+	display: block;
+	object-fit: cover;
+	width: 100%;
+	max-height: 30vh;
+}
+
+.page-header-icon {
+	font-size: 3rem;
+	margin-bottom: 1rem;
+}
+
+.page-header-icon-with-cover {
+	margin-top: -0.72em;
+	margin-left: 0.07em;
+}
+
+.page-header-icon img {
+	border-radius: 3px;
+}
+
+.link-to-page {
+	margin: 1em 0;
+	padding: 0;
+	border: none;
+	font-weight: 500;
+}
+
+p > .user {
+	opacity: 0.5;
+}
+
+td > .user,
+td > time {
+	white-space: nowrap;
+}
+
+input[type="checkbox"] {
+	transform: scale(1.5);
+	margin-right: 0.6em;
+	vertical-align: middle;
+}
+
+p {
+	margin-top: 0.5em;
+	margin-bottom: 0.5em;
+}
+
+.image {
+	border: none;
+	margin: 1.5em 0;
+	padding: 0;
+	border-radius: 0;
+	text-align: center;
+}
+
+.code,
+code {
+	background: rgba(135, 131, 120, 0.15);
+	border-radius: 3px;
+	padding: 0.2em 0.4em;
+	border-radius: 3px;
+	font-size: 85%;
+	tab-size: 2;
+}
+
+code {
+	color: #eb5757;
+}
+
+.code {
+	padding: 1.5em 1em;
+}
+
+.code-wrap {
+	white-space: pre-wrap;
+	word-break: break-all;
+}
+
+.code > code {
+	background: none;
+	padding: 0;
+	font-size: 100%;
+	color: inherit;
+}
+
+blockquote {
+	font-size: 1.25em;
+	margin: 1em 0;
+	padding-left: 1em;
+	border-left: 3px solid rgb(55, 53, 47);
+}
+
+.bookmark {
+	text-decoration: none;
+	max-height: 8em;
+	padding: 0;
+	display: flex;
+	width: 100%;
+	align-items: stretch;
+}
+
+.bookmark-title {
+	font-size: 0.85em;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	height: 1.75em;
+	white-space: nowrap;
+}
+
+.bookmark-text {
+	display: flex;
+	flex-direction: column;
+}
+
+.bookmark-info {
+	flex: 4 1 180px;
+	padding: 12px 14px 14px;
+	display: flex;
+	flex-direction: column;
+	justify-content: space-between;
+}
+
+.bookmark-image {
+	width: 33%;
+	flex: 1 1 180px;
+	display: block;
+	position: relative;
+	object-fit: cover;
+	border-radius: 1px;
+}
+
+.bookmark-description {
+	color: rgba(55, 53, 47, 0.6);
+	font-size: 0.75em;
+	overflow: hidden;
+	max-height: 4.5em;
+	word-break: break-word;
+}
+
+.bookmark-href {
+	font-size: 0.75em;
+	margin-top: 0.25em;
+}
+
+.sans { font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, "Apple Color Emoji", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol"; }
+.code { font-family: "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace; }
+.serif { font-family: Lyon-Text, Georgia, ui-serif, serif; }
+.mono { font-family: iawriter-mono, Nitti, Menlo, Courier, monospace; }
+.pdf .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, "Apple Color Emoji", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK JP'; }
+.pdf:lang(zh-CN) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, "Apple Color Emoji", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK SC'; }
+.pdf:lang(zh-TW) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, "Apple Color Emoji", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK TC'; }
+.pdf:lang(ko-KR) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, "Apple Color Emoji", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK KR'; }
+.pdf .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.pdf .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK JP'; }
+.pdf:lang(zh-CN) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK SC'; }
+.pdf:lang(zh-TW) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK TC'; }
+.pdf:lang(ko-KR) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK KR'; }
+.pdf .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.highlight-default {
+	color: rgba(55, 53, 47, 1);
+}
+.highlight-gray {
+	color: rgba(120, 119, 116, 1);
+	fill: rgba(120, 119, 116, 1);
+}
+.highlight-brown {
+	color: rgba(159, 107, 83, 1);
+	fill: rgba(159, 107, 83, 1);
+}
+.highlight-orange {
+	color: rgba(217, 115, 13, 1);
+	fill: rgba(217, 115, 13, 1);
+}
+.highlight-yellow {
+	color: rgba(203, 145, 47, 1);
+	fill: rgba(203, 145, 47, 1);
+}
+.highlight-teal {
+	color: rgba(68, 131, 97, 1);
+	fill: rgba(68, 131, 97, 1);
+}
+.highlight-blue {
+	color: rgba(51, 126, 169, 1);
+	fill: rgba(51, 126, 169, 1);
+}
+.highlight-purple {
+	color: rgba(144, 101, 176, 1);
+	fill: rgba(144, 101, 176, 1);
+}
+.highlight-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.highlight-red {
+	color: rgba(212, 76, 71, 1);
+	fill: rgba(212, 76, 71, 1);
+}
+.highlight-gray_background {
+	background: rgba(241, 241, 239, 1);
+}
+.highlight-brown_background {
+	background: rgba(244, 238, 238, 1);
+}
+.highlight-orange_background {
+	background: rgba(251, 236, 221, 1);
+}
+.highlight-yellow_background {
+	background: rgba(251, 243, 219, 1);
+}
+.highlight-teal_background {
+	background: rgba(237, 243, 236, 1);
+}
+.highlight-blue_background {
+	background: rgba(231, 243, 248, 1);
+}
+.highlight-purple_background {
+	background: rgba(244, 240, 247, 0.8);
+}
+.highlight-pink_background {
+	background: rgba(249, 238, 243, 0.8);
+}
+.highlight-red_background {
+	background: rgba(253, 235, 236, 1);
+}
+.block-color-default {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray {
+	color: rgba(120, 119, 116, 1);
+	fill: rgba(120, 119, 116, 1);
+}
+.block-color-brown {
+	color: rgba(159, 107, 83, 1);
+	fill: rgba(159, 107, 83, 1);
+}
+.block-color-orange {
+	color: rgba(217, 115, 13, 1);
+	fill: rgba(217, 115, 13, 1);
+}
+.block-color-yellow {
+	color: rgba(203, 145, 47, 1);
+	fill: rgba(203, 145, 47, 1);
+}
+.block-color-teal {
+	color: rgba(68, 131, 97, 1);
+	fill: rgba(68, 131, 97, 1);
+}
+.block-color-blue {
+	color: rgba(51, 126, 169, 1);
+	fill: rgba(51, 126, 169, 1);
+}
+.block-color-purple {
+	color: rgba(144, 101, 176, 1);
+	fill: rgba(144, 101, 176, 1);
+}
+.block-color-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.block-color-red {
+	color: rgba(212, 76, 71, 1);
+	fill: rgba(212, 76, 71, 1);
+}
+.block-color-gray_background {
+	background: rgba(241, 241, 239, 1);
+}
+.block-color-brown_background {
+	background: rgba(244, 238, 238, 1);
+}
+.block-color-orange_background {
+	background: rgba(251, 236, 221, 1);
+}
+.block-color-yellow_background {
+	background: rgba(251, 243, 219, 1);
+}
+.block-color-teal_background {
+	background: rgba(237, 243, 236, 1);
+}
+.block-color-blue_background {
+	background: rgba(231, 243, 248, 1);
+}
+.block-color-purple_background {
+	background: rgba(244, 240, 247, 0.8);
+}
+.block-color-pink_background {
+	background: rgba(249, 238, 243, 0.8);
+}
+.block-color-red_background {
+	background: rgba(253, 235, 236, 1);
+}
+.select-value-color-pink { background-color: rgba(245, 224, 233, 1); }
+.select-value-color-purple { background-color: rgba(232, 222, 238, 1); }
+.select-value-color-green { background-color: rgba(219, 237, 219, 1); }
+.select-value-color-gray { background-color: rgba(227, 226, 224, 1); }
+.select-value-color-opaquegray { background-color: rgba(255, 255, 255, 0.0375); }
+.select-value-color-orange { background-color: rgba(250, 222, 201, 1); }
+.select-value-color-brown { background-color: rgba(238, 224, 218, 1); }
+.select-value-color-red { background-color: rgba(255, 226, 221, 1); }
+.select-value-color-yellow { background-color: rgba(253, 236, 200, 1); }
+.select-value-color-blue { background-color: rgba(211, 229, 239, 1); }
+
+.checkbox {
+	display: inline-flex;
+	vertical-align: text-bottom;
+	width: 16;
+	height: 16;
+	background-size: 16px;
+	margin-left: 2px;
+	margin-right: 5px;
+}
+
+.checkbox-on {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20width%3D%2216%22%20height%3D%2216%22%20fill%3D%22%2358A9D7%22%2F%3E%0A%3Cpath%20d%3D%22M6.71429%2012.2852L14%204.9995L12.7143%203.71436L6.71429%209.71378L3.28571%206.2831L2%207.57092L6.71429%2012.2852Z%22%20fill%3D%22white%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+
+.checkbox-off {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20x%3D%220.75%22%20y%3D%220.75%22%20width%3D%2214.5%22%20height%3D%2214.5%22%20fill%3D%22white%22%20stroke%3D%22%2336352F%22%20stroke-width%3D%221.5%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+	
+</style></head><body><article id="1fc600c0-40f9-416a-84bc-66f87c8975e8" class="page sans"><header><div class="page-header-icon undefined"><span class="icon">🧠</span></div><h1 class="page-title">Domina tu Dominio</h1></header><div class="page-body"><nav id="af26f5fa-bbc5-4ccc-97bd-a8efed4f592b" class="block-color-gray table_of_contents"><div class="table_of_contents-item table_of_contents-indent-0"><a class="table_of_contents-link" href="#c828d37b-8146-4127-8a4f-f4b0b4520b27">Dominio</a></div><div class="table_of_contents-item table_of_contents-indent-0"><a class="table_of_contents-link" href="#dcb7952a-400c-4278-bc1b-ba1a1948cfb7">Modelo del dominio</a></div><div class="table_of_contents-item table_of_contents-indent-0"><a class="table_of_contents-link" href="#b563fad6-4f2e-4dae-9063-f4ce62567076">DDD</a></div><div class="table_of_contents-item table_of_contents-indent-1"><a class="table_of_contents-link" href="#215cd956-9339-46aa-9720-e73e9e0a65e8">DDD is…</a></div><div class="table_of_contents-item table_of_contents-indent-1"><a class="table_of_contents-link" href="#b1a23851-4b4f-4e54-a607-db40888be903">Diseño estratégico</a></div><div class="table_of_contents-item table_of_contents-indent-1"><a class="table_of_contents-link" href="#0d5ddc98-4bdd-4c3e-b8e8-93184330d96a">Diseño táctico</a></div><div class="table_of_contents-item table_of_contents-indent-1"><a class="table_of_contents-link" href="#67f6b607-1858-4d0f-a60f-ada27bce66fa">Sobre arquitectura en DDD...</a></div><div class="table_of_contents-item table_of_contents-indent-2"><a class="table_of_contents-link" href="#b55dbf29-9c80-46fa-8e74-0f4ee528d333"><strong>Presentation Layer</strong></a></div><div class="table_of_contents-item table_of_contents-indent-2"><a class="table_of_contents-link" href="#e192d7bf-1ba5-4074-9504-99f58ee62aff">Application layer</a></div><div class="table_of_contents-item table_of_contents-indent-2"><a class="table_of_contents-link" href="#20112ce7-3633-4686-abe4-9f6e37476891">Domain layer</a></div><div class="table_of_contents-item table_of_contents-indent-2"><a class="table_of_contents-link" href="#a2faeef7-85cd-4c82-aa97-b5f33e667243">Infrastructure layer</a></div><div class="table_of_contents-item table_of_contents-indent-0"><a class="table_of_contents-link" href="#25279702-1940-4480-b46d-d8347dcd949d">Eventos de dominio</a></div></nav><p id="e518a271-8b0d-483e-9f7a-ad448dd9fc44" class="">
+</p><h1 id="c828d37b-8146-4127-8a4f-f4b0b4520b27" class="">Dominio</h1><figure class="block-color-gray_background callout" style="white-space:pre-wrap;display:flex" id="3f6d282a-9685-4846-8720-150733397ed3"><div style="font-size:1.5em"><span class="icon">💡</span></div><div style="width:100%">Área de experiencia o aplicación que necesita conocerse para resolver un problema.</div></figure><h1 id="dcb7952a-400c-4278-bc1b-ba1a1948cfb7" class="">Modelo del dominio</h1><blockquote id="52f2e25e-dc3e-41a5-b738-9134d2300fd2" class=""><em>Modelo es una abstracción semánticamente cerrada de un sistema, simplificación completa y auto-consistente de la realidad</em>
+
+<em>Grady Booch</em></blockquote><p id="d24783d1-e31c-4bb0-a22d-dda74e313b38" class="">
+</p><blockquote id="2f99cbfd-48a9-4b28-88ee-6bd854627c38" class=""><em>&quot;Todos los modelos están mal, pero algunos son útiles”
+
+George E.P. Box</em></blockquote><h1 id="b563fad6-4f2e-4dae-9063-f4ce62567076" class="">DDD</h1><p id="90cb9081-62cf-4f26-92ed-24209c5055cf" class="">Domain-Driven Design: Tackling Complexity in the Heart of Software de Eric Evans</p><p id="07f3a9e0-bca6-4337-9c6d-51da6643b43c" class="">
+</p><h2 id="215cd956-9339-46aa-9720-e73e9e0a65e8" class="">DDD is…</h2><blockquote id="e7905c0c-6eb2-4f11-b5b2-71d0e620d9a4" class="">…<em>both a way of thinking and a set of priorities, aimed at accelerating software projects that have to deal with complicated domains
+
+Eric Evans</em></blockquote><p id="97fdf63a-7b89-4e1c-8e30-d7ce9f234eb7" class="">
+</p><blockquote id="6c76d174-8531-4f0a-9ab1-57d50296c293" class=""><em>…about discussion, listening, understanding, discovery, and business value, all in an effort to centralize knowledge.
+
+Vaughn Vernon. Implementing Domain-Driven Design</em></blockquote><p id="79e310c6-2b15-43ca-bbb4-b808262174f0" class="">
+</p><blockquote id="7bd40c25-fb04-4a0a-a3be-85ae01ee3227" class=""><em>…an approach to software development that centers the development on programming a domain model that has a rich understanding of the processes and rules of a domain.
+
+Martin Fowler</em></blockquote><blockquote id="e76bcd09-2b33-4ee1-b7f4-230c9de1e20d" class=""><em>… a software development philosophy centered around the domain, or sphere of knowledge, of those that use it. 
+
+</em><em><a href="https://www.techtarget.com/whatis/definition/domain-driven-design">Tech target</a></em></blockquote><p id="8afcd9b4-85fc-4d3c-b600-a041bb593683" class="">
+</p><figure class="block-color-gray_background callout" style="white-space:pre-wrap;display:flex" id="7e575f87-ec52-4edc-9fbe-9fbc0dd1790f"><div style="font-size:1.5em"><span class="icon">💡</span></div><div style="width:100%">El código es una representación <em>compartida</em> por negocio, tecnología y usuarios del modelo del dominio, en contraposición a la interpretación de un problema de negocio por parte de un desarrollador.</div></figure><p id="caa0c6b4-beba-4122-aa8f-4801d53e4158" class="">
+</p><p id="80c0d724-810c-497a-8979-e54bcb8b4c54" class="">Las técnicas descritas en DDD fomentan un diseño de dentro hacia fuera partiendo del modelado del dominio en agregados que trasladan el lenguaje del dominio al código.
+Estos agregados son modificados o consultados mediante casos de uso exponiéndose a los actores mediante vistas y empleando interfaces contra cualquier colaborador. </p><h2 id="b1a23851-4b4f-4e54-a607-db40888be903" class="">Diseño estratégico</h2><p id="6e27808b-bc80-4721-be99-80ac62689afa" class="">El modelado universal de un dominio suele ser inalcanzable, por lo que se presentan estrategias de división del mismo. </p><p id="643f2e51-6171-4d9c-9c51-5ca796434647" class="">
+</p><blockquote id="8a59c00a-e511-4388-a191-93b3136e3767" class=""><em>[…] In those younger days we were advised to build a unified model of the entire business, but DDD recognizes that we&#x27;ve learned that &quot;</em><em><strong>total unification of the domain model for a large system will not be feasible or cost-effective</strong></em><em>&quot;. So instead DDD divides up a large system into Bounded Contexts, each of which can have a unified model - essentially a way of structuring MultipleCanonicalModels.
+
+Martin Fowler</em></blockquote><p id="167b345d-bad7-43da-ab4e-88b6c59e2f95" class="">
+</p><blockquote id="91e79b36-4b29-4545-9fbb-003fb82376c2" class=""><em>Principles that enable the modeling process to scale up to very complicated domains. Most such decisions must be made at team level or even negotiated between teams. These are the decisions where design and politics often intersect.
+
+Eric Evans. Domain Driven Design</em></blockquote><ul id="065dec7b-9da3-43c6-a1cc-8173d8ccd2de" class="toggle"><li><details open=""><summary>Bounded Context</summary><p id="8469a3b1-f73e-4d57-8ca3-50da5aae6415" class="">The delimited applicability of a particular model. BOUNDING CONTEXTS gives team members a clear and shared understanding of what has to be consistent and what can develop independently.
+
+Si para un actor cierto detalle del dominio es irrelevante, entonces ese detalle NO debería estar en el modelo de ese dominio</p></details></li></ul><ul id="54f7f0df-177b-439d-9ed7-b082dff5b2dd" class="toggle"><li><details open=""><summary>Leguaje ubicuo</summary><p id="245ac092-e645-424c-a48b-a7e14b45ba4e" class="">Un equipo, un lenguaje.</p></details></li></ul><ul id="6af58ce0-a29f-4172-aba5-e5ede9e93d60" class="toggle"><li><details open=""><summary>Anticorruption Layer</summary><p id="2074df12-82db-443d-9e6b-2aec06935b54" class="">Isolating layer to provide clients with functionality in terms of their own domain model. Used in order to link <em>bounded contexts.</em>
+Related to <a href="https://en.wikipedia.org/wiki/Adapter_pattern">adapter</a> and <a href="https://en.wikipedia.org/wiki/Facade_pattern">facade</a> patterns
+</p></details></li></ul><h2 id="0d5ddc98-4bdd-4c3e-b8e8-93184330d96a" class="">Diseño táctico</h2><p id="4b5736d5-f06e-413d-9c42-9323e14a5eb3" class="">Conjunto de patrones de software.</p><p id="ee72b4c1-9c74-4976-87d2-f3c7257ce9de" class="">
+</p><ul id="7c7c281e-c962-4887-9572-090ab59aa332" class="toggle"><li><details open=""><summary>Value Object</summary><p id="46112faa-667f-4da6-8c9a-8e6ded85d02d" class="block-color-gray_background">An object that describes some characteristic or attribute but carries no concept of identity.</p></details></li></ul><ul id="e78f6f29-e577-4f3c-8994-3ce70b75e16e" class="toggle"><li><details open=""><summary>Entity</summary><p id="dd12e3ac-d038-4cc3-92cd-66c2c37d74df" class="">An entity is an object whose <em>identity </em>is of importance</p></details></li></ul><ul id="e1ee3ad6-c61e-465e-b1cc-e0012df7d21c" class="toggle"><li><details open=""><summary>Aggregate</summary><p id="04d1d491-c6f3-403e-a48a-1175a4bb1e78" class="">A cluster of associated objects that are treated as a unit for the purpose of data changes. A set of consistency rules applies within the AGGREGATE&#x27;S boundaries.</p><ul id="84b90537-d5dc-457a-aa59-0f67d23594f5" class="bulleted-list"><li style="list-style-type:disc">The aggregate has no 1:1 mapping to software, is a conceptual model for the cluster of objects</li></ul><ul id="6448cf3a-d6cf-4f54-ac59-5a4559069b71" class="bulleted-list"><li style="list-style-type:disc">The aggregate is created, retrieved and stored <em>as a whole</em>.</li></ul><ul id="7bf94586-c6ca-4c91-8aa3-6f67e199d1e7" class="bulleted-list"><li style="list-style-type:disc">The aggregate is always in a <em>consistent</em> state.</li></ul></details></li></ul><ul id="1b5d4eca-536d-414b-b5fa-1f19aa90d405" class="toggle"><li><details open=""><summary>Aggregate Root</summary><p id="5933b112-017c-4054-a8d0-6da2e941dd6e" class="">The aggregate is owned by an entity called the <strong>aggregate root</strong>, whose ID is used to identify the aggregate itself.</p><ul id="97388adf-2f53-4d5c-baaa-516d95af7325" class="bulleted-list"><li style="list-style-type:disc">An aggregate can be referenced from the outside through its root only. Objects outside of the aggregate may <strong>not</strong> reference any other entities inside the aggregate.</li></ul><ul id="6d0b9415-3f38-4e8e-9e5b-630cc59e226f" class="bulleted-list"><li style="list-style-type:disc">The aggregate root is responsible for enforcing <em>business invariants</em> inside the aggregate, ensuring that the aggregate is in a consistent state at all times.</li></ul></details></li></ul><p id="7c7a7622-0de1-4655-8a32-45e9fdf2eec7" class="">
+</p><h2 id="67f6b607-1858-4d0f-a60f-ada27bce66fa" class="">Sobre arquitectura en DDD...</h2><blockquote id="866afc2f-9c20-4ac2-ab63-b6a9c0400ee5" class="">Partition a complex program into layers. <ul id="410e29d8-be28-4133-9d73-b3217f26e51b" class="bulleted-list"><li style="list-style-type:disc">Develop a design within each layer that is cohesive and that depends only on the layers below. </li></ul><ul id="8d373f6c-6bed-4f6e-99fb-846c35c19e45" class="bulleted-list"><li style="list-style-type:disc">Follow standard architectural patterns to provide loose coupling to the layers above. </li></ul><ul id="a0de6491-c2ab-42d1-930f-eaea854891b7" class="bulleted-list"><li style="list-style-type:disc">Concentrate all the code related to the <strong>domain</strong> model in one layer and isolate it from the <strong>user interface</strong>, <strong>application</strong>, and <strong>infrastructure</strong> code. </li></ul><ul id="44a04bc3-cf4d-4d1d-9639-61f988c1b4af" class="bulleted-list"><li style="list-style-type:disc">The domain objects, free of the responsibility of displaying themselves, storing themselves, managing application tasks, and so forth, can be focused on expressing the domain model. </li></ul><p id="2310896f-3281-4388-8f9f-5e2ec7612014" class="">This allows a model to evolve to be rich enough and clear enough to capture essential business knowledge and put it to work.
+
+<em>Eric Evans. Domain Driven Design</em></p></blockquote><p id="192ac6ff-13bb-4db2-b93e-00b5e2ea558c" class="">
+</p><h3 id="b55dbf29-9c80-46fa-8e74-0f4ee528d333" class=""><strong>Presentation Layer</strong></h3><p id="b7f27abe-438f-42fe-b4ff-6386abedacbd" class="">Provides an interface to the user. Uses the <em>Application Layer</em> to achieve user interactions.</p><h3 id="e192d7bf-1ba5-4074-9504-99f58ee62aff" class="">Application layer</h3><p id="f83c6346-383b-4411-8609-8fe27b3d3873" class="">Mediates between the Presentation and Domain Layers. </p><ul id="117e8392-5e27-4080-81e8-d694ebba87ec" class="bulleted-list"><li style="list-style-type:disc">Orchestrates business objects to perform specific application tasks. </li></ul><ul id="ef2cbe70-25b2-4e76-847f-94e40fa1b602" class="bulleted-list"><li style="list-style-type:disc">Implements use cases as the application logic.</li></ul><ul id="f4a2ede4-0552-49cc-b54a-22b0dc4c883c" class="bulleted-list"><li style="list-style-type:disc">Interacts with other systems</li></ul><h3 id="20112ce7-3633-4686-abe4-9f6e37476891" class="">Domain layer</h3><p id="aa43d085-95dd-4c5a-810c-e5492ff7e239" class="">Holds business state, logic and invariants</p><ul id="c7968006-576c-4212-a8b5-3dcc07b621d0" class="bulleted-list"><li style="list-style-type:disc">Contains domain models</li></ul><ul id="1e3580d1-98cd-4f18-9351-60ef5490b66e" class="bulleted-list"><li style="list-style-type:disc">Contains domain services<ul id="86e88b9e-7352-4a77-ae22-eeb2d7c44396" class="bulleted-list"><li style="list-style-type:circle">When the logic to implement is related to more than one aggregate/entity, so it doesn&#x27;t properly fit in any of the aggregates.</li></ul><ul id="35de43be-174e-426a-b06c-3e4b2177d3cc" class="bulleted-list"><li style="list-style-type:circle">When the core domain logic that depends on some services (like repositories or other external services).</li></ul></li></ul><ul id="ec510ac6-2010-44c9-a214-8d3da85dae3b" class="bulleted-list"><li style="list-style-type:disc">Defines the interfaces for infrastructure services (ports)</li></ul><h3 id="a2faeef7-85cd-4c82-aa97-b5f33e667243" class="">Infrastructure layer</h3><p id="ad60eb9c-d9bc-4e7f-81cb-a98b18caab57" class="">Provides generic technical capabilities that support higher layers mostly using 3rd-party libraries.</p><h1 id="25279702-1940-4480-b46d-d8347dcd949d" class="">Eventos de dominio</h1><p id="596f98d1-6360-4e6a-86d6-e956c7c9c454" class="">No se incluyen en el texto original de Eric Evans, pero sí en la extension: <em>Implementing Domain-Driven Design de Vaughn Vernon
+</em></p><p id="b902fe1a-481d-441f-aa64-1547f9251056" class="">A domain event is anything that happens in the domain model that may be of interest to other parts of the system
+
+El payload de un Evento de dominio esta relacionado con el estado mutado y debe ser <em>cohesivo con esta mutación</em>.
+</p><pre id="a6142e41-b2b6-4227-90c8-1dc9f03290fb" class="code"><code>class User {
+	public readonly id:string,
+	public readonly mail:Mail,
+	public readonly creationDate:Date,
+	public readonly friends:User[],
+  ...
+}
+
+class UserMailUpdatedEvent {
+	constructor(userId:string, newMail:Mail, oldMail:Mail ){
+		this.payload = {
+			userId,
+			newMail,
+			oldMail,
+		}
+	}
+} // Cohesivo. El evento contiene solamente informacion relevante
+
+class UserMailUpdatedEvent {
+	constructor(user:User){
+		this.payload = {
+			user,
+		}
+	}
+} // NO cohesivo. User contiene datos fuera del scope del evento</code></pre></div></article></body></html>
